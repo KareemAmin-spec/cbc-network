@@ -6,14 +6,34 @@ const cfg=configs[type]||configs.programs;$('#browseTitle').textContent=cfg.titl
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let records=[];
 const initialQuery=params.get('q')||'';if($('#browseSearch'))$('#browseSearch').value=initialQuery;
-function makeArtwork(title, kind='CBC ORIGINAL'){
- const safe=String(title||'CBC').replace(/[<>&"']/g,'').slice(0,34);
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20245f"/><stop offset=".55" stop-color="#5552a5"/><stop offset="1" stop-color="#45b7c9"/></linearGradient><radialGradient id="r"><stop stop-color="#ffffff" stop-opacity=".28"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><rect width="900" height="600" fill="url(#g)"/><circle cx="720" cy="110" r="300" fill="url(#r)"/><circle cx="120" cy="550" r="250" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="2"/><path d="M0 430 Q260 260 480 420 T900 330 V600 H0Z" fill="#101329" opacity=".35"/><path d="M0 470 Q260 300 480 460 T900 370" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3"/><text x="64" y="88" fill="#9de8ef" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="6">${kind}</text><text x="64" y="390" fill="#fff" font-family="Arial,sans-serif" font-size="62" font-weight="800">${safe}</text><text x="66" y="445" fill="#e2e5ff" font-family="Arial,sans-serif" font-size="20" letter-spacing="4">CBC NETWORK</text><rect x="64" y="485" width="110" height="5" rx="3" fill="#62d0dc"/></svg>`;
- return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+const programPosters=[
+ 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1200&q=85',
+ 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85',
+ 'https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=1200&q=85',
+ 'https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=1200&q=85',
+ 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1200&q=85',
+ 'https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1200&q=85',
+ 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85',
+ 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85',
+ 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85',
+ 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85',
+ 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1200&q=85',
+ 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85',
+ 'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85'
+];
+const seriesPosters=[
+ 'https://images.unsplash.com/photo-1518929458119-e5bf444c30f4?auto=format&fit=crop&w=1200&q=85',
+ 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=85',
+ 'https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1200&q=85'
+];
+function stablePoster(title, pool){
+ const key=String(title||'CBC').toLocaleLowerCase();
+ let hash=0;for(let i=0;i<key.length;i++)hash=(hash*31+key.charCodeAt(i))>>>0;
+ return pool[hash%pool.length];
 }
 function browseArtwork(r){
  const title=r.title_ar||r.title_en||r.name_ar||r.name_en||'CBC';
- return makeArtwork(title,type==='series'?'CBC DRAMA':type==='programs'?'CBC SHOW':'CBC NETWORK');
+ return stablePoster(title,type==='series'?seriesPosters:programPosters);
 }
 function render(){const q=$('#browseSearch').value.trim().toLocaleLowerCase();const rows=records.filter(r=>cfg.fields.some(k=>String(r[k]??'').toLocaleLowerCase().includes(q)));$('#browseCount').textContent=`${rows.length} عنصر`;$('#browseGrid').innerHTML=rows.length?rows.map(r=>{const title=r.title_ar||r.name_ar||r.title_en||r.name_en||'CBC',desc=r.description_ar||r.excerpt_ar||r.bio_ar||r.category||r.genre||'',img=r[cfg.image]||r[cfg.altImage]||browseArtwork(r),url=`/${encodeURIComponent(type)}/${encodeURIComponent(r.slug||'')}`;const bg=img?`style="background-image:linear-gradient(0deg,#080b10b8,#080b1022),url('${esc(img)}')"`:'';return `<article class="browse-card"><a class="browse-card-media ${img?'has-artwork':'no-artwork'}" href="${url}" ${bg}><span class="browse-card-kicker">${esc(cfg.meta)}</span><b>${esc(title)}</b><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><div class="browse-card-body"><small>${esc(r.category||r.genre||cfg.meta)}</small><h2>${esc(title)}</h2><p>${esc(desc)}</p><a href="${url}">عرض التفاصيل ↗</a></div></article>`;}).join(''):'<div class="browse-empty">لا توجد نتائج منشورة مطابقة حتى الآن.</div>';}
 (async()=>{const order=type==='news'?'published_at':'created_at';const {data,error}=await db.from(cfg.table).select('*').eq('is_published',true).order(order,{ascending:false,nullsFirst:false}).limit(250);if(error){console.error('Browse load error',error);$('#browseGrid').innerHTML='<div class="browse-empty">تعذر تحميل المحتوى حاليًا. حاول تحديث الصفحة.</div>';return;}records=data||[];render();})();
