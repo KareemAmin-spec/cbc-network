@@ -78,3 +78,11 @@ body.english{direction:ltr;font-family:Inter,sans-serif}body.english .nav{direct
   .live-layout{grid-template-columns:minmax(0,1fr);gap:30px}
   .live-screen{height:auto;aspect-ratio:16 / 9}
 }
+
+
+/* Portfolio footer credit */
+.footer-bottom{flex-wrap:wrap;align-items:center;gap:10px 22px}
+.portfolio-credit{color:#aeb4c4;font:600 9px Inter,sans-serif;letter-spacing:.35px}
+.portfolio-credit a{color:#f0c66b;text-decoration:none;transition:color .2s ease,text-shadow .2s ease}
+.portfolio-credit a:hover{color:#fff;text-shadow:0 0 14px #8b79ff}
+@media(max-width:680px){.footer-bottom{justify-content:center;text-align:center;line-height:1.8}.portfolio-credit{width:100%;font-size:10px}}
