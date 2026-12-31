@@ -30,7 +30,8 @@
   }
  });
  const menu=mount.querySelector('#menu'),nav=mount.querySelector('#nav');
- const setMenu=(open)=>{nav?.classList.toggle('open',open);menu?.classList.toggle('is-open',open);menu?.setAttribute('aria-expanded',String(open));menu?.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');if(menu){menu.innerHTML=open?'<i class="fa-solid fa-xmark" aria-hidden="true"></i>':'<i class="fa-solid fa-bars" aria-hidden="true"></i>';}};
+ const menuBackdrop=document.createElement('button'); menuBackdrop.type='button'; menuBackdrop.className='cbc-menu-backdrop'; menuBackdrop.setAttribute('aria-label','إغلاق القائمة'); document.body.appendChild(menuBackdrop); menuBackdrop.addEventListener('click',()=>setMenu(false));
+ const setMenu=(open)=>{nav?.classList.toggle('open',open);menuBackdrop.classList.toggle('is-visible',open);document.body.classList.toggle('cbc-menu-open',open);menu?.classList.toggle('is-open',open);menu?.setAttribute('aria-expanded',String(open));menu?.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');if(menu){menu.innerHTML=open?'<i class="fa-solid fa-xmark" aria-hidden="true"></i>':'<i class="fa-solid fa-bars" aria-hidden="true"></i>';}};
  menu?.addEventListener('click',()=>setMenu(!nav?.classList.contains('open')));
  nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
  document.addEventListener('click',e=>{if(nav?.classList.contains('open')&&!nav.contains(e.target)&&!menu?.contains(e.target))setMenu(false);});
