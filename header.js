@@ -15,4 +15,13 @@
  const toggle=mount.querySelector('#sharedSearchToggle'),drawer=mount.querySelector('#sharedSearch'),form=mount.querySelector('#sharedSearchForm'),input=mount.querySelector('#sharedSearchInput');
  toggle?.addEventListener('click',()=>{drawer.classList.toggle('open');if(drawer.classList.contains('open'))input.focus();});
  form?.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(q)location.href='/programs?q='+encodeURIComponent(q);});
+
+ // Show the custom scrollbar only while the page is moving, then hide it.
+ let cbcScrollHideTimer;
+ window.addEventListener('scroll',()=>{
+   document.documentElement.classList.add('cbc-is-scrolling');
+   window.clearTimeout(cbcScrollHideTimer);
+   cbcScrollHideTimer=window.setTimeout(()=>document.documentElement.classList.remove('cbc-is-scrolling'),700);
+ },{passive:true});
+
 })();
