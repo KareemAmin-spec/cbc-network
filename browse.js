@@ -37,11 +37,11 @@ function browseArtwork(r){
 }
 const artworkStyle=document.createElement('style');
 artworkStyle.textContent=`
-.browse-card-media{position:relative;isolation:isolate;overflow:hidden;background:#222a34!important;background-image:none!important}
-.browse-card-media .browse-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:-1;transition:transform .55s ease}
+.browse-card-media{position:relative;isolation:isolate;overflow:hidden;background:transparent!important;background-image:none!important}
+.browse-card-media .browse-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0;transition:transform .55s ease}
 .browse-card:hover .browse-card-media .browse-thumb{transform:scale(1.06)}
-.browse-card-media:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080b10e8 0%,#080b1040 55%,#080b1008 100%);z-index:0;pointer-events:none}
-.browse-card-media .browse-card-kicker,.browse-card-media b,.browse-card-media i{position:relative;z-index:1}
+.browse-card-media:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080b10e8 0%,#080b1040 55%,#080b1008 100%);z-index:1;pointer-events:none}
+.browse-card-media .browse-card-kicker,.browse-card-media b,.browse-card-media i{position:relative;z-index:2}
 .browse-card-media{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px}
 `;
 document.head.appendChild(artworkStyle);
