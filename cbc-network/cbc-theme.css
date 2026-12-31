@@ -301,3 +301,39 @@ html:not(.cbc-is-scrolling) body::-webkit-scrollbar-thumb:hover{
 .home-channels-footer a span{font-size:18px;transition:transform .2s}.home-channels-footer a:hover span{transform:translateX(-4px)}
 @media(max-width:900px){.home-channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.home-channels{padding:60px 0}.home-channel-grid{gap:11px}.home-channel-card{min-height:178px;padding:18px 10px 14px;border-radius:14px}.home-channel-logo{height:76px}.home-channel-logo img{max-height:70px}.home-channel-meta strong{font-size:14px}}
+
+
+/* Premium fixed bottom navigation for phones */
+.cbc-mobile-nav{display:none}
+@media(max-width:680px){
+ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+ .cbc-mobile-nav{
+  position:fixed;z-index:1000;inset:auto 12px calc(10px + env(safe-area-inset-bottom,0px));
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;
+  min-height:66px;padding:7px 6px;
+  border:1px solid rgba(255,255,255,.13);border-radius:20px;
+  background:rgba(15,17,32,.88);color:#c5c7d9;
+  box-shadow:0 12px 38px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+ }
+ :root[data-theme="light"] .cbc-mobile-nav{
+  background:rgba(255,255,255,.9);border-color:rgba(35,39,85,.12);
+  color:#666b80;box-shadow:0 12px 36px rgba(38,43,83,.14),inset 0 1px 0 rgba(255,255,255,.8)
+ }
+ .cbc-mobile-nav a{
+  min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  border-radius:14px;text-decoration:none;color:inherit;font-size:9px;font-weight:600;
+  transition:color .2s ease,background .2s ease,transform .2s ease
+ }
+ .cbc-mobile-nav a i{font-size:17px;line-height:1;transition:transform .2s ease}
+ .cbc-mobile-nav a span{white-space:nowrap;line-height:1.2}
+ .cbc-mobile-nav a.active{color:#fff;background:linear-gradient(145deg,#5a55a8,#343c80);box-shadow:0 5px 15px rgba(73,75,164,.3)}
+ :root[data-theme="light"] .cbc-mobile-nav a.active{color:#fff}
+ .cbc-mobile-nav a:active{transform:scale(.94)}
+}
+@media(max-width:360px){
+ .cbc-mobile-nav{inset-inline:7px;padding-inline:3px}
+ .cbc-mobile-nav a{font-size:8px}
+ .cbc-mobile-nav a i{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.cbc-mobile-nav a,.cbc-mobile-nav a i{transition:none}}
