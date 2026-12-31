@@ -273,3 +273,10 @@ html.cbc-is-scrolling::-webkit-scrollbar-track,html.cbc-is-scrolling body::-webk
 html.cbc-is-scrolling::-webkit-scrollbar-thumb,html.cbc-is-scrolling body::-webkit-scrollbar-thumb{border-color:var(--cbc-scroll-track);background:linear-gradient(180deg,var(--cbc-scroll-thumb-start),var(--cbc-scroll-thumb-mid) 52%,var(--cbc-scroll-thumb-end));background-clip:padding-box}
 html.cbc-is-scrolling::-webkit-scrollbar-thumb:hover,html.cbc-is-scrolling body::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--cbc-scroll-thumb-hover),var(--cbc-scroll-thumb-mid) 55%,var(--cbc-scroll-thumb-end));background-clip:padding-box}
 ::-webkit-scrollbar-button,::-webkit-scrollbar-button:single-button{display:none!important;width:0!important;height:0!important}
+
+/* Keep the thumb hidden even when the pointer rests over the scrollbar. */
+html:not(.cbc-is-scrolling)::-webkit-scrollbar-thumb:hover,
+html:not(.cbc-is-scrolling) body::-webkit-scrollbar-thumb:hover{
+  background:transparent!important;
+  border-color:transparent!important;
+}
