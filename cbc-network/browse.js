@@ -43,6 +43,8 @@ artworkStyle.textContent=`
 .browse-card-media:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080b10e8 0%,#080b1040 55%,#080b1008 100%);z-index:1;pointer-events:none}
 .browse-card-media .browse-card-kicker,.browse-card-media b,.browse-card-media i{position:relative;z-index:2}
 .browse-card-media{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px}
+.browse-watch-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 14px;border:1px solid #ffffff66;border-radius:7px;color:#fff!important;background:#171a24cc;font-size:12px;font-weight:700;text-decoration:none;position:relative;z-index:3;transition:background .2s,transform .2s}
+.browse-watch-link:hover{background:#c92b56;transform:translateY(-2px)}
 `;
 document.head.appendChild(artworkStyle);
 function render(){
@@ -54,7 +56,7 @@ function render(){
   const desc=r.description_ar||r.excerpt_ar||r.bio_ar||r.category||r.genre||'';
   const img=r[cfg.image]||r[cfg.altImage]||browseArtwork(r);
   const url=`/${encodeURIComponent(type)}/${encodeURIComponent(r.slug||'')}`;
-  return `<article class="browse-card"><a class="browse-card-media has-artwork" href="${url}"><img class="browse-thumb" src="${esc(img)}" alt="صورة ${esc(title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="browse-card-kicker">${esc(cfg.meta)}</span><b>${esc(title)}</b><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><div class="browse-card-body"><small>${esc(r.category||r.genre||cfg.meta)}</small><h2>${esc(title)}</h2><p>${esc(desc)}</p><a href="${url}">عرض التفاصيل ↗</a></div></article>`;
+  return `<article class="browse-card"><a class="browse-card-media has-artwork" href="${url}"><img class="browse-thumb" src="${esc(img)}" alt="صورة ${esc(title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="browse-card-kicker">${esc(cfg.meta)}</span><b>${esc(title)}</b><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><div class="browse-card-body"><small>${esc(r.category||r.genre||cfg.meta)}</small><h2>${esc(title)}</h2><p>${esc(desc)}</p><a href="${url}">عرض التفاصيل ↗</a>${r.youtube_url?`<a class="browse-watch-link" href="${esc(r.youtube_url.trim())}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> شاهد على YouTube</a>`:""}</div></article>`;
  }).join(''):'<div class="browse-empty">لا توجد نتائج منشورة مطابقة حتى الآن.</div>';
 }
 (async()=>{const order=type==='news'?'published_at':'created_at';const {data,error}=await db.from(cfg.table).select('*').eq('is_published',true).order(order,{ascending:false,nullsFirst:false}).limit(250);if(error){console.error('Browse load error',error);$('#browseGrid').innerHTML='<div class="browse-empty">تعذر تحميل المحتوى حاليًا. حاول تحديث الصفحة.</div>';return;}records=data||[];render();})();
