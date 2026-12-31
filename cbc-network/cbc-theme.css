@@ -401,3 +401,9 @@ html:not(.cbc-is-scrolling) body::-webkit-scrollbar-thumb:hover{
  #cbcSharedHeader .icon-btn{width:40px;height:40px}
 }
 @media(prefers-reduced-motion:reduce){#cbcSharedHeader .nav,#cbcSharedHeader .menu-btn{transition:none!important}}
+
+
+/* CBC official header logo */
+#cbcSharedHeader .logo{display:flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:86px;height:54px}
+#cbcSharedHeader .cbc-header-logo{display:block;width:88px;height:48px;max-width:100%;object-fit:contain;filter:drop-shadow(0 2px 7px #080b2c55)}
+@media(max-width:680px){#cbcSharedHeader .logo{height:46px;min-width:74px}#cbcSharedHeader .cbc-header-logo{width:76px;height:42px}}
