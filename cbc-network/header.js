@@ -7,7 +7,7 @@
 <a href="/" data-nav="/">الرئيسية</a><a href="/channels" data-nav="/channels">قنواتنا</a><a href="/programs" data-nav="/programs">البرامج</a><a href="/series" data-nav="/series">المسلسلات</a><a href="/schedule" data-nav="/schedule">جدول البث</a><a href="/news" data-nav="/news">الأخبار</a><a href="/presenters" data-nav="/presenters">المذيعون</a><a href="/live" data-nav="/live">البث المباشر</a>
 </nav><div class="header-tools"><button class="icon-btn theme-toggle" data-theme-toggle aria-label="تغيير الوضع"><i class="fa-solid fa-moon"></i></button><button class="icon-btn" id="sharedSearchToggle" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button><button class="menu-btn" id="menu" aria-label="القائمة"><span></span><span></span></button></div>
 </div><div class="shared-search" id="sharedSearch"><form class="container" id="sharedSearchForm"><input id="sharedSearchInput" type="search" placeholder="ابحث عن برنامج أو مسلسل أو مذيع..."><button type="submit">بحث <i class="fa-solid fa-arrow-left"></i></button></form></div></header>`;
- const path=location.pathname.replace(/\\/$/,'')||'/';
+ const path=location.pathname.replace(/\/$/,'')||'/';
  mount.querySelectorAll('[data-nav]').forEach(a=>{const href=a.dataset.nav; if(href==='/'?path==='/':(path===href||path.startsWith(href+'/')||path===href+'.html'))a.classList.add('active');});
  const menu=mount.querySelector('#menu'),nav=mount.querySelector('#nav');
  menu?.addEventListener('click',()=>nav?.classList.toggle('open'));
