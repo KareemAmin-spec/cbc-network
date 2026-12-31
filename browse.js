@@ -35,6 +35,27 @@ function browseArtwork(r){
  const title=r.title_ar||r.title_en||r.name_ar||r.name_en||'CBC';
  return stablePoster(title,type==='series'?seriesPosters:programPosters);
 }
-function render(){const q=$('#browseSearch').value.trim().toLocaleLowerCase();const rows=records.filter(r=>cfg.fields.some(k=>String(r[k]??'').toLocaleLowerCase().includes(q)));$('#browseCount').textContent=`${rows.length} عنصر`;$('#browseGrid').innerHTML=rows.length?rows.map(r=>{const title=r.title_ar||r.name_ar||r.title_en||r.name_en||'CBC',desc=r.description_ar||r.excerpt_ar||r.bio_ar||r.category||r.genre||'',img=r[cfg.image]||r[cfg.altImage]||browseArtwork(r),url=`/${encodeURIComponent(type)}/${encodeURIComponent(r.slug||'')}`;const bg=img?`style="background-image:linear-gradient(0deg,#080b10b8,#080b1022),url('${esc(img)}')"`:'';return `<article class="browse-card"><a class="browse-card-media ${img?'has-artwork':'no-artwork'}" href="${url}" ${bg}><span class="browse-card-kicker">${esc(cfg.meta)}</span><b>${esc(title)}</b><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><div class="browse-card-body"><small>${esc(r.category||r.genre||cfg.meta)}</small><h2>${esc(title)}</h2><p>${esc(desc)}</p><a href="${url}">عرض التفاصيل ↗</a></div></article>`;}).join(''):'<div class="browse-empty">لا توجد نتائج منشورة مطابقة حتى الآن.</div>';}
+const artworkStyle=document.createElement('style');
+artworkStyle.textContent=`
+.browse-card-media{position:relative;isolation:isolate;overflow:hidden;background:#222a34!important;background-image:none!important}
+.browse-card-media .browse-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:-1;transition:transform .55s ease}
+.browse-card:hover .browse-card-media .browse-thumb{transform:scale(1.06)}
+.browse-card-media:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080b10e8 0%,#080b1040 55%,#080b1008 100%);z-index:0;pointer-events:none}
+.browse-card-media .browse-card-kicker,.browse-card-media b,.browse-card-media i{position:relative;z-index:1}
+.browse-card-media{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px}
+`;
+document.head.appendChild(artworkStyle);
+function render(){
+ const q=$('#browseSearch').value.trim().toLocaleLowerCase();
+ const rows=records.filter(r=>cfg.fields.some(k=>String(r[k]??'').toLocaleLowerCase().includes(q)));
+ $('#browseCount').textContent=`${rows.length} عنصر`;
+ $('#browseGrid').innerHTML=rows.length?rows.map(r=>{
+  const title=r.title_ar||r.name_ar||r.title_en||r.name_en||'CBC';
+  const desc=r.description_ar||r.excerpt_ar||r.bio_ar||r.category||r.genre||'';
+  const img=r[cfg.image]||r[cfg.altImage]||browseArtwork(r);
+  const url=`/${encodeURIComponent(type)}/${encodeURIComponent(r.slug||'')}`;
+  return `<article class="browse-card"><a class="browse-card-media has-artwork" href="${url}"><img class="browse-thumb" src="${esc(img)}" alt="صورة ${esc(title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="browse-card-kicker">${esc(cfg.meta)}</span><b>${esc(title)}</b><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><div class="browse-card-body"><small>${esc(r.category||r.genre||cfg.meta)}</small><h2>${esc(title)}</h2><p>${esc(desc)}</p><a href="${url}">عرض التفاصيل ↗</a></div></article>`;
+ }).join(''):'<div class="browse-empty">لا توجد نتائج منشورة مطابقة حتى الآن.</div>';
+}
 (async()=>{const order=type==='news'?'published_at':'created_at';const {data,error}=await db.from(cfg.table).select('*').eq('is_published',true).order(order,{ascending:false,nullsFirst:false}).limit(250);if(error){console.error('Browse load error',error);$('#browseGrid').innerHTML='<div class="browse-empty">تعذر تحميل المحتوى حاليًا. حاول تحديث الصفحة.</div>';return;}records=data||[];render();})();
 $('#browseSearch').addEventListener('input',render);
