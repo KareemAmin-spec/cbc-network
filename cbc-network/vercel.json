@@ -3,26 +3,6 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/channels",
-      "destination": "/browse.html?type=channels"
-    },
-    {
-      "source": "/programs",
-      "destination": "/browse.html?type=programs"
-    },
-    {
-      "source": "/series",
-      "destination": "/browse.html?type=series"
-    },
-    {
-      "source": "/presenters",
-      "destination": "/browse.html?type=presenters"
-    },
-    {
-      "source": "/news",
-      "destination": "/browse.html?type=news"
-    },
-    {
       "source": "/admin",
       "destination": "/admin.html"
     },
