@@ -7,8 +7,28 @@
 <a href="/" data-nav="/">الرئيسية</a><a href="/channels" data-nav="/channels">قنواتنا</a><a href="/programs" data-nav="/programs">البرامج</a><a href="/series" data-nav="/series">المسلسلات</a><a href="/schedule" data-nav="/schedule">جدول البث</a><a href="/news" data-nav="/news">الأخبار</a><a href="/presenters" data-nav="/presenters">المذيعون</a><a href="/live" data-nav="/live">البث المباشر</a>
 </nav><div class="header-tools"><button class="icon-btn theme-toggle" data-theme-toggle aria-label="تغيير الوضع"><i class="fa-solid fa-moon"></i></button><button class="icon-btn" id="sharedSearchToggle" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button><button class="menu-btn" id="menu" aria-label="القائمة"><span></span><span></span></button></div>
 </div><div class="shared-search" id="sharedSearch"><form class="container" id="sharedSearchForm"><input id="sharedSearchInput" type="search" placeholder="ابحث عن برنامج أو مسلسل أو مذيع..."><button type="submit">بحث <i class="fa-solid fa-arrow-left"></i></button></form></div></header>`;
+
+ // Compact mobile bottom navigation, shared across every public page.
+ const mobileNav=document.createElement('nav');
+ mobileNav.className='cbc-mobile-nav';
+ mobileNav.setAttribute('aria-label','تنقل الهاتف');
+ mobileNav.innerHTML=`
+  <a href="/" data-mobile-nav="/" aria-label="الرئيسية"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a>
+  <a href="/channels" data-mobile-nav="/channels" aria-label="قنواتنا"><i class="fa-solid fa-tv"></i><span>قنواتنا</span></a>
+  <a href="/programs" data-mobile-nav="/programs" aria-label="البرامج"><i class="fa-solid fa-clapperboard"></i><span>البرامج</span></a>
+  <a href="/series" data-mobile-nav="/series" aria-label="المسلسلات"><i class="fa-solid fa-film"></i><span>المسلسلات</span></a>
+  <a href="/news" data-mobile-nav="/news" aria-label="الأخبار"><i class="fa-regular fa-newspaper"></i><span>الأخبار</span></a>
+  <a href="/live" data-mobile-nav="/live" aria-label="البث المباشر"><i class="fa-solid fa-tower-broadcast"></i><span>مباشر</span></a>`;
+ document.body.appendChild(mobileNav);
+
  const path=location.pathname.replace(/\/$/,'')||'/';
  mount.querySelectorAll('[data-nav]').forEach(a=>{const href=a.dataset.nav; if(href==='/'?path==='/':(path===href||path.startsWith(href+'/')||path===href+'.html'))a.classList.add('active');});
+ mobileNav.querySelectorAll('[data-mobile-nav]').forEach(a=>{
+  const href=a.dataset.mobileNav;
+  if(href==='/'?path==='/':(path===href||path.startsWith(href+'/')||path===href+'.html')){
+   a.classList.add('active');a.setAttribute('aria-current','page');
+  }
+ });
  const menu=mount.querySelector('#menu'),nav=mount.querySelector('#nav');
  menu?.addEventListener('click',()=>nav?.classList.toggle('open'));
  nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
