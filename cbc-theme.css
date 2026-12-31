@@ -206,3 +206,59 @@ html{scroll-behavior:smooth}body{background:var(--page-bg)!important;color:var(-
 .channel-directory-note{padding:25px 0 70px;color:var(--muted);font-size:11px;line-height:2}
 .channel-directory-note span{font:700 9px Inter,Arial,sans-serif;letter-spacing:2px;color:var(--cbc-cyan)}
 @media(max-width:680px){.channel-directory-hero{padding:65px 0 48px}.channel-directory-grid{grid-template-columns:1fr;gap:14px;padding-top:24px}.channel-tile{min-height:285px;padding:24px}.channel-tile h2{font-size:26px}}
+
+
+/* ── CBC premium scrollbar ───────────────────────────────────────── */
+:root{
+  --cbc-scroll-track:#e7e9f1;
+  --cbc-scroll-thumb-start:#5552a5;
+  --cbc-scroll-thumb-mid:#7770bd;
+  --cbc-scroll-thumb-end:#45b7c9;
+  --cbc-scroll-thumb-hover:#bd5b91;
+}
+:root[data-theme="dark"]{
+  --cbc-scroll-track:#11162b;
+  --cbc-scroll-thumb-start:#5552a5;
+  --cbc-scroll-thumb-mid:#7770bd;
+  --cbc-scroll-thumb-end:#45b7c9;
+  --cbc-scroll-thumb-hover:#bd5b91;
+}
+html{
+  scrollbar-width:thin;
+  scrollbar-color:var(--cbc-scroll-thumb-mid) var(--cbc-scroll-track);
+}
+body{
+  scrollbar-width:thin;
+  scrollbar-color:var(--cbc-scroll-thumb-mid) var(--cbc-scroll-track);
+}
+::-webkit-scrollbar{
+  width:10px;
+  height:10px;
+}
+::-webkit-scrollbar-track{
+  background:var(--cbc-scroll-track);
+  border-radius:999px;
+}
+::-webkit-scrollbar-thumb{
+  min-height:44px;
+  border:2px solid var(--cbc-scroll-track);
+  border-radius:999px;
+  background:linear-gradient(180deg,var(--cbc-scroll-thumb-start) 0%,var(--cbc-scroll-thumb-mid) 52%,var(--cbc-scroll-thumb-end) 100%);
+  background-clip:padding-box;
+  transition:background .22s ease,border-color .22s ease;
+}
+::-webkit-scrollbar-thumb:hover{
+  background:linear-gradient(180deg,var(--cbc-scroll-thumb-hover),var(--cbc-scroll-thumb-mid) 55%,var(--cbc-scroll-thumb-end));
+  background-clip:padding-box;
+}
+::-webkit-scrollbar-corner{
+  background:var(--cbc-scroll-track);
+}
+@media(max-width:680px){
+  ::-webkit-scrollbar{width:6px;height:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  ::-webkit-scrollbar-thumb{transition:none}
+}
+/* ── End premium scrollbar ────────────────────────────────────────── */
