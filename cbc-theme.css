@@ -262,3 +262,14 @@ body{
   ::-webkit-scrollbar-thumb{transition:none}
 }
 /* ── End premium scrollbar ────────────────────────────────────────── */
+
+
+/* Auto-hide the scrollbar until the page is actively scrolling. */
+html,body{scrollbar-color:transparent transparent}
+html.cbc-is-scrolling,html.cbc-is-scrolling body{scrollbar-color:var(--cbc-scroll-thumb-mid) var(--cbc-scroll-track)}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:transparent;border-color:transparent}
+html.cbc-is-scrolling::-webkit-scrollbar-track,html.cbc-is-scrolling body::-webkit-scrollbar-track{background:var(--cbc-scroll-track)}
+html.cbc-is-scrolling::-webkit-scrollbar-thumb,html.cbc-is-scrolling body::-webkit-scrollbar-thumb{border-color:var(--cbc-scroll-track);background:linear-gradient(180deg,var(--cbc-scroll-thumb-start),var(--cbc-scroll-thumb-mid) 52%,var(--cbc-scroll-thumb-end));background-clip:padding-box}
+html.cbc-is-scrolling::-webkit-scrollbar-thumb:hover,html.cbc-is-scrolling body::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--cbc-scroll-thumb-hover),var(--cbc-scroll-thumb-mid) 55%,var(--cbc-scroll-thumb-end));background-clip:padding-box}
+::-webkit-scrollbar-button,::-webkit-scrollbar-button:single-button{display:none!important;width:0!important;height:0!important}
