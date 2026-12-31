@@ -486,3 +486,37 @@ html:not(.cbc-is-scrolling) body::-webkit-scrollbar-thumb:hover{
     backdrop-filter:blur(3px)!important;
   }
 }
+
+
+/* Ensure the drawer is always above its dimming layer */
+@media(max-width:680px){
+  #cbcSharedHeader{
+    position:relative!important;
+    z-index:14000!important;
+  }
+  #cbcSharedHeader .header{
+    position:sticky!important;
+    z-index:14001!important;
+    isolation:isolate;
+  }
+  #cbcSharedHeader .nav{
+    z-index:14003!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    filter:none!important;
+    opacity:1!important;
+    background:#20245f!important;
+  }
+  #cbcSharedHeader .nav.open{
+    z-index:14003!important;
+  }
+  .cbc-menu-backdrop{
+    z-index:13999!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    background:rgba(5,8,24,.72)!important;
+  }
+  #cbcSharedHeader .menu-btn{
+    z-index:14004!important;
+  }
+}
