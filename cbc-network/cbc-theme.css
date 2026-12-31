@@ -337,3 +337,26 @@ html:not(.cbc-is-scrolling) body::-webkit-scrollbar-thumb:hover{
  .cbc-mobile-nav a i{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.cbc-mobile-nav a,.cbc-mobile-nav a i{transition:none}}
+
+
+/* CBC premium stacked footer with official channel logo */
+.cbc-premium-footer{position:relative;overflow:hidden;padding:58px 0 34px!important;background:radial-gradient(ellipse at 50% 0%,rgba(91,88,174,.34),transparent 58%),linear-gradient(145deg,#171b48 0%,#20245f 52%,#29245f 100%)!important;border-top:1px solid rgba(255,255,255,.12);color:#eef0ff!important;text-align:center}
+.cbc-premium-footer:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#56c2d2,#b65b9b,#56c2d2,transparent);opacity:.85}
+.cbc-footer-inner{display:flex;flex-direction:column;align-items:center;gap:0}
+.cbc-footer-brand{display:flex;align-items:center;justify-content:center;width:min(220px,62vw);height:116px;margin:0 auto 8px;transition:transform .3s ease,filter .3s ease}
+.cbc-footer-brand:hover{transform:translateY(-4px);filter:drop-shadow(0 8px 18px rgba(76,190,210,.22))}
+.cbc-footer-brand img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 16px rgba(0,0,0,.12))}
+.cbc-footer-caption{font:700 10px Inter,Arial,sans-serif;letter-spacing:3px;color:#aeb7ef;margin:5px 0 24px}
+.cbc-footer-links{display:flex;flex-direction:column;align-items:center;gap:0;width:min(100%,420px);margin:0 auto 22px}
+.cbc-footer-links a{display:block;width:100%;padding:10px 14px;color:#e1e4ff!important;font-size:12px;font-weight:600;border-bottom:1px solid rgba(255,255,255,.075);transition:color .2s ease,background .2s ease,padding .2s ease}
+.cbc-footer-links a:hover{color:#72d5df!important;background:rgba(255,255,255,.055);padding-inline:20px}
+.cbc-footer-backtop{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 18px;border:1px solid rgba(111,208,219,.48);border-radius:999px;color:#8de0e5!important;font-size:11px;font-weight:700;transition:background .2s ease,transform .2s ease}
+.cbc-footer-backtop:hover{background:rgba(75,184,202,.12);transform:translateY(-2px)}
+.cbc-footer-divider{width:min(100%,520px);height:1px;margin:28px auto 20px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent)}
+.cbc-footer-disclaimer,.cbc-footer-copyright{margin:0 0 10px;color:#c0c5e2!important;font-size:11px;line-height:1.9}
+.cbc-footer-copyright{font:500 10px Inter,Arial,sans-serif;letter-spacing:.25px;color:#9da6d2!important}
+.cbc-premium-footer .portfolio-credit{display:block;width:100%;margin-top:8px;color:#d3d7ee!important;font:600 11px Inter,Arial,sans-serif;letter-spacing:.35px}
+.cbc-premium-footer .portfolio-credit a{color:#f0c66b!important;font-weight:800;text-decoration:none;border-bottom:1px solid rgba(240,198,107,.45);padding-bottom:2px;transition:color .2s ease,text-shadow .2s ease}
+.cbc-premium-footer .portfolio-credit a:hover{color:#fff!important;text-shadow:0 0 14px rgba(240,198,107,.5)}
+@media(max-width:680px){.cbc-premium-footer{padding:42px 0 30px!important}.cbc-footer-brand{height:94px;width:min(190px,58vw)}.cbc-footer-caption{font-size:9px;letter-spacing:2.4px;margin-bottom:18px}.cbc-footer-links{width:min(100%,340px);margin-bottom:18px}.cbc-footer-links a{padding:11px 12px;font-size:12px}.cbc-footer-divider{margin:23px auto 16px}.cbc-footer-disclaimer{max-width:300px;font-size:10px}.cbc-footer-copyright{font-size:9px}.cbc-premium-footer .portfolio-credit{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.cbc-footer-brand,.cbc-footer-links a,.cbc-footer-backtop,.cbc-premium-footer .portfolio-credit a{transition:none}}
