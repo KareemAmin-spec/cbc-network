@@ -455,3 +455,34 @@ html:not(.cbc-is-scrolling) body::-webkit-scrollbar-thumb:hover{
  #cbcSharedHeader .menu-btn{position:relative;z-index:1220}
 }
 @media(prefers-reduced-motion:reduce){.cbc-menu-backdrop{transition:none!important}}
+
+
+/* Drawer clarity and mobile sizing fix */
+@media(max-width:680px){
+  #cbcSharedHeader .nav{
+    width:min(82vw,320px)!important;
+    max-width:320px!important;
+    background:linear-gradient(155deg,#30388f 0%,#20245f 52%,#121735 100%)!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    isolation:isolate;
+    contain:paint;
+  }
+  #cbcSharedHeader .nav,
+  #cbcSharedHeader .nav *{
+    filter:none!important;
+    text-shadow:none;
+  }
+  #cbcSharedHeader .nav a{
+    color:#f7f8ff!important;
+    font-size:14px!important;
+    line-height:1.5;
+    font-weight:650!important;
+    -webkit-font-smoothing:antialiased;
+  }
+  .cbc-menu-backdrop{
+    background:rgba(5,8,24,.66)!important;
+    -webkit-backdrop-filter:blur(3px)!important;
+    backdrop-filter:blur(3px)!important;
+  }
+}
