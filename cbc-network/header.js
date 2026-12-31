@@ -2,7 +2,7 @@
  const mount=document.getElementById('cbcSharedHeader'); if(!mount) return;
  mount.innerHTML=`<div class="announcement"><div class="container announcement-inner"><span>شبكة قنوات CBC</span><span class="announcement-center">حكايات تستحق المشاهدة</span><a href="/live"><i class="pulse"></i> شاهد البث المباشر</a></div></div>
 <header class="header" id="top"><div class="container header-inner">
-<a class="logo" href="/" aria-label="CBC Network"><b>CBC</b><small>NETWORK</small></a>
+<a class="logo" href="/" aria-label="CBC Network"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/CBC_TV.png" alt="CBC" class="cbc-header-logo"></a>
 <nav class="nav" id="nav" aria-label="القائمة الرئيسية">
 <a href="/" data-nav="/">الرئيسية</a><a href="/channels" data-nav="/channels">قنواتنا</a><a href="/programs" data-nav="/programs">البرامج</a><a href="/series" data-nav="/series">المسلسلات</a><a href="/schedule" data-nav="/schedule">جدول البث</a><a href="/news" data-nav="/news">الأخبار</a><a href="/presenters" data-nav="/presenters">المذيعون</a><a href="/live" data-nav="/live">البث المباشر</a>
 </nav><div class="header-tools"><button class="icon-btn theme-toggle" data-theme-toggle aria-label="تغيير الوضع"><i class="fa-solid fa-moon"></i></button><button class="icon-btn" id="sharedSearchToggle" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button><button class="menu-btn" id="menu" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button></div>
