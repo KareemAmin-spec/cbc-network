@@ -1,0 +1,13 @@
+CBC NETWORK UPDATE
+
+1) Added a dedicated /schedule page for the published schedule.
+2) Added a dedicated /live page with an in-site HTML5/HLS-ready player shell. It intentionally does not invent a live source; a verified official CBC stream URL is still required.
+3) Updated navigation and hero actions to open separate category pages: /channels, /programs, /series, /presenters, /news, /schedule and /live.
+4) Kept per-item detail routes: /type/slug.
+5) Added original CBC-inspired poster artwork fallbacks for every program and series when the database item has no cover/poster URL. Existing CMS image URLs take priority.
+6) Increased homepage program and series preview loading to include all published records.
+7) Theme switch is shared across public pages and the admin panel; saved preference is stored in localStorage and defaults to dark mode on first visit.
+8) Added dark/light styling for admin surfaces and dedicated schedule page.
+
+Run locally with VS Code Live Server. For Vercel, deploy the folder and keep vercel.json rewrites enabled.
+The project is an independent portfolio concept and is not affiliated with CBC.
