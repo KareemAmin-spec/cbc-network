@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><script>document.documentElement.dataset.theme=localStorage.getItem('cbc-color-mode')||'dark';</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101116">
-<meta name="description" content="أعمال درامية من مكتبة قنوات CBC.">
+<meta name="description" content="تصفح برامج ومسلسلات وأخبار وقنوات CBC Network.">
 <title>مسلسلات CBC | CBC Network</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,11 +15,11 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <link rel="stylesheet" href="/cbc-theme.css">
 </head>
-<body>
+<body data-page-type="series">
 <div id="cbcIntro" role="status" aria-label="CBC Network loading"><div class="intro-noise"></div><div class="intro-content"><div class="intro-orbit"></div><div class="intro-logo">CBC</div><div class="intro-subtitle">NETWORK</div><div class="intro-tagline">A MODERN MEDIA EXPERIENCE</div><div class="intro-progress"></div></div><div class="intro-foot">CBC NETWORK · INDEPENDENT PORTFOLIO CONCEPT</div></div>
-<header class="header"><div class="container header-inner"><a class="logo" href="/"><b>CBC</b><small>NETWORK</small></a><nav class="nav" id="nav"><a href="/">الرئيسية</a><a href="/channels">قنواتنا</a><a href="/programs">البرامج</a><a href="/series">المسلسلات</a><a href="/presenters">المذيعون</a><a href="/news">الأخبار</a><a href="/schedule">جدول البث</a></nav><div class="header-tools"><button class="icon-btn theme-toggle" data-theme-toggle aria-label="تغيير الوضع"><i class="fa-solid fa-moon"></i></button><a class="button button-gold" href="/live">LIVE ↗</a><button class="menu-btn" id="menu" aria-label="القائمة"><span></span><span></span></button></div></div></header>
+<div id="cbcSharedHeader"></div>
 <main><section class="browse-hero"><div class="container"><span class="eyebrow" id="browseEyebrow">CBC NETWORK / EXPLORE</span><h1 id="browseTitle">اكتشف عالم CBC</h1><p id="browseDescription">برامج ومسلسلات وقنوات ومحتوى الشبكة في مكان واحد.</p></div></section><section class="browse-main"><div class="container"><div class="browse-tools"><input id="browseSearch" type="search" placeholder="ابحث في المحتوى..."><span id="browseCount" class="eyebrow"></span></div><div class="browse-grid" id="browseGrid"><div class="browse-empty">جارٍ تحميل المحتوى...</div></div></div></section></main>
-<footer class="footer"><div class="container footer-bottom"><span>© 2026 CBC Network Concept · Portfolio Demo</span><span>مشروع مستقل غير تابع رسميًا لشبكة CBC</span></div></footer><script>const u=new URL(location.href);u.searchParams.set('type','series');history.replaceState(null,'',u.pathname+'?'+u.searchParams.toString());</script><script src="/browse.js"></script>
+<footer class="footer"><div class="container footer-bottom"><span>© 2026 CBC Network Concept · Portfolio Demo</span><span>مشروع مستقل غير تابع رسميًا لشبكة CBC</span></div></footer><script src="/browse.js"></script>
 <script src="intro.js"></script>
 <script src="/theme.js"></script>
-</body></html>
+<script src="/header.js"></script></body></html>
