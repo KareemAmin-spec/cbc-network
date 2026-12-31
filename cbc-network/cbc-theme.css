@@ -360,3 +360,44 @@ html:not(.cbc-is-scrolling) body::-webkit-scrollbar-thumb:hover{
 .cbc-premium-footer .portfolio-credit a:hover{color:#fff!important;text-shadow:0 0 14px rgba(240,198,107,.5)}
 @media(max-width:680px){.cbc-premium-footer{padding:42px 0 30px!important}.cbc-footer-brand{height:94px;width:min(190px,58vw)}.cbc-footer-caption{font-size:9px;letter-spacing:2.4px;margin-bottom:18px}.cbc-footer-links{width:min(100%,340px);margin-bottom:18px}.cbc-footer-links a{padding:11px 12px;font-size:12px}.cbc-footer-divider{margin:23px auto 16px}.cbc-footer-disclaimer{max-width:300px;font-size:10px}.cbc-footer-copyright{font-size:9px}.cbc-premium-footer .portfolio-credit{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.cbc-footer-brand,.cbc-footer-links a,.cbc-footer-backtop,.cbc-premium-footer .portfolio-credit a{transition:none}}
+
+
+/* Mobile navigation dropdown refinement */
+@media(max-width:680px){
+ #cbcSharedHeader .header{position:sticky;top:0;z-index:1200}
+ #cbcSharedHeader .header-inner{position:relative}
+ #cbcSharedHeader .menu-btn{
+   display:grid!important;place-items:center;flex:0 0 44px;width:44px;height:44px;
+   padding:0;border:1px solid #ffffff55;border-radius:14px;
+   color:#fff;background:linear-gradient(145deg,#ffffff25,#ffffff0b);
+   box-shadow:0 5px 18px #090d3033;cursor:pointer;
+   transition:background .22s ease,transform .22s ease,border-color .22s ease
+ }
+ #cbcSharedHeader .menu-btn i{font-size:18px;line-height:1}
+ #cbcSharedHeader .menu-btn.is-open{background:#ffffff25;border-color:#8be0e8;transform:rotate(0)}
+ #cbcSharedHeader .nav{
+   display:flex!important;visibility:hidden;pointer-events:none;opacity:0;
+   position:absolute;top:calc(100% + 10px);right:0;left:auto;width:min(330px,calc(100vw - 28px));
+   height:auto;max-height:min(72vh,560px);overflow:auto;
+   padding:10px;background:linear-gradient(145deg,#292f83f7,#171c50fa);
+   border:1px solid #ffffff25;border-radius:18px;
+   flex-direction:column;align-items:stretch;gap:3px;
+   box-shadow:0 22px 55px #05081770,0 5px 16px #05081735;
+   backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+   transform:translateY(-9px) scale(.97);transform-origin:top right;
+   transition:opacity .2s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility .2s
+ }
+ #cbcSharedHeader .nav.open{visibility:visible;pointer-events:auto;opacity:1;transform:translateY(0) scale(1)}
+ #cbcSharedHeader .nav a{
+   display:flex;align-items:center;min-height:46px;padding:0 14px;
+   border:0;border-radius:11px;font-size:12px;font-weight:600;color:#f4f4ff;
+   transition:background .18s ease,color .18s ease,padding .18s ease
+ }
+ #cbcSharedHeader .nav a:before{content:"";width:6px;height:6px;border-radius:50%;background:#6dd2df;margin-left:11px;opacity:.7}
+ #cbcSharedHeader .nav a.active,#cbcSharedHeader .nav a:hover{background:#ffffff16;color:#8be0e8;padding-right:18px}
+ #cbcSharedHeader .nav a.active:before{opacity:1;box-shadow:0 0 10px #6dd2df}
+ #cbcSharedHeader .nav a:after{display:none!important}
+ #cbcSharedHeader .header-tools{margin-right:auto;gap:8px}
+ #cbcSharedHeader .icon-btn{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){#cbcSharedHeader .nav,#cbcSharedHeader .menu-btn{transition:none!important}}
